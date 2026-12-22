@@ -1,162 +1,55 @@
-import { useState } from "react";
-import { Send, Clock, MapPin, Mail, Phone } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import Layout from "@/components/Layout";
-import { useToast } from "@/hooks/use-toast";
+import { useState, type FormEvent } from 'react';
+import { Link } from 'react-router';
 
-const faqs = [
-  { q: "Wie kan terecht bij De Keeting?", a: "Iedereen die hulp nodig heeft is welkom. Je hoeft geen afspraak te maken — kom gewoon langs tijdens de openingsuren." },
-  { q: "Zijn jullie diensten gratis?", a: "De meeste diensten zijn gratis of tegen een symbolische bijdrage. Kledij is beschikbaar tegen een kleine vergoeding." },
-  { q: "Kan ik spullen doneren?", a: "Ja! We aanvaarden graag kledij, voeding en andere goederen in goede staat. Breng ze langs tijdens de openingsuren." },
-  { q: "Hoe word ik vrijwilliger?", a: "Neem contact met ons op via het formulier of kom langs. We zoeken altijd enthousiaste mensen die willen helpen." },
-  { q: "Geven jullie een fiscaal attest?", a: "Ja, via onze koepelorganisatie het Vlaams Netwerk Tegen Armoede. Giften vanaf €40 per kalenderjaar komen in aanmerking. Stort op rekeningnummer BE86 8939 4407 0450 met vermelding 'project 204 - De Keeting'." },
-  { q: "Waar zijn jullie gevestigd?", a: "We zijn gevestigd in de Kroonstraat 64-66 te 2800 Mechelen. Kom gerust langs!" },
+const FAQ = [
+  ['Wie mag langskomen?', 'Iedereen. Je hoeft geen afspraak te maken, kom gewoon binnen tijdens de openingsuren.'],
+  ['Wat kost het?', 'Veel is gratis, zoals kledij, een douche en wifi. Voor eten, de wasmachine en de droogkast vragen we een kleine bijdrage.'],
+  ['Kan ik kledij of spullen geven?', 'Bel of mail ons eerst. Dan weten we of we het kunnen gebruiken.'],
+  ['Hoe word ik vrijwilliger?', 'Mail naar info@dekeeting.be, bel 015 27 09 25 of kom langs.'],
+  ['Krijg ik een fiscaal attest voor mijn gift?', 'Ja, vanaf €40 per jaar. Gebruik dan het rekeningnummer van het Netwerk tegen Armoede op de pagina Doe een gift.'],
 ];
 
-const openingsuren = [
-  { dag: "Maandag", uren: "9:00 – 12:00 / 13:00 – 17:00" },
-  { dag: "Dinsdag", uren: "9:00 – 12:00 / 13:00 – 17:00" },
-  { dag: "Woensdag", uren: "9:00 – 12:00" },
-  { dag: "Donderdag", uren: "9:00 – 12:00 / 13:00 – 17:00" },
-  { dag: "Vrijdag", uren: "9:00 – 12:00 / 13:00 – 17:00" },
-  { dag: "Za & Zo", uren: "Gesloten" },
-];
+export function Contact() {
+  const [sent, setSent] = useState(false);
 
-const Contact = () => {
-  const { toast } = useToast();
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
-
-  const handleSubmit = (e: React.FormEvent) => {
+  // Er is geen server: het formulier zet het bericht klaar in het mailprogramma.
+  const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    toast({ title: "Bericht verzonden!", description: "We nemen zo snel mogelijk contact met je op." });
-    setForm({ name: "", email: "", message: "" });
+    const data = new FormData(e.currentTarget);
+    window.location.href = `mailto:info@dekeeting.be?subject=${encodeURIComponent(`Vraag van ${data.get('name')}`)}&body=${encodeURIComponent(String(data.get('message')))}`;
+    setSent(true);
   };
 
   return (
-    <Layout>
-      <section className="section-padding">
-        <div className="container-narrow">
-          <h1 className="text-4xl md:text-5xl font-display font-bold text-center mb-4">Contact & FAQ</h1>
-          <p className="text-muted-foreground text-center max-w-2xl mx-auto mb-12">
-            Heb je een vraag of wil je meer weten? Neem contact met ons op of bekijk onze veelgestelde vragen.
-          </p>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            {/* Form */}
-            <div>
-              <h2 className="text-2xl font-display font-bold mb-6">Stuur ons een bericht</h2>
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div>
-                  <label className="text-sm font-medium text-foreground mb-1 block">Naam</label>
-                  <Input
-                    placeholder="Jouw naam"
-                    value={form.name}
-                    onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    required
-                  />
-                </div>
-                <div>
-                  <label className="text-sm font-medium text-foreground mb-1 block">E-mail</label>
-                  <Input
-                    type="email"
-                    placeholder="jouw@email.be"
-                    value={form.email}
-                    onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    required
-                  />
-                </div>
-                <div>
-                  <label className="text-sm font-medium text-foreground mb-1 block">Bericht</label>
-                  <Textarea
-                    placeholder="Schrijf je bericht hier..."
-                    rows={5}
-                    value={form.message}
-                    onChange={(e) => setForm({ ...form, message: e.target.value })}
-                    required
-                  />
-                </div>
-                <Button type="submit" size="lg" className="w-full">
-                  Verstuur <Send size={16} />
-                </Button>
-              </form>
-            </div>
-
-            {/* Info */}
-            <div className="space-y-8">
-              <div>
-                <h2 className="text-2xl font-display font-bold mb-6">Contactgegevens</h2>
-                <ul className="space-y-4 text-sm">
-                  <li className="flex items-start gap-3">
-                    <MapPin className="text-primary mt-0.5 shrink-0" size={18} />
-                    <span>Kroonstraat 64-66, 2800 Mechelen</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <Phone className="text-primary mt-0.5 shrink-0" size={18} />
-                    <span>015 27 09 25</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <Mail className="text-primary mt-0.5 shrink-0" size={18} />
-                    <span>info@dekeeting.be</span>
-                  </li>
-                </ul>
-              </div>
-
-              {/* Opening hours */}
-              <div>
-                <div className="flex items-center gap-2 mb-4">
-                  <Clock className="text-primary" size={18} />
-                  <h3 className="font-display font-semibold text-lg">Openingsuren</h3>
-                </div>
-                <div className="rounded-lg border border-border overflow-hidden">
-                  {openingsuren.map((item, i) => (
-                    <div
-                      key={item.dag}
-                      className={`flex justify-between px-4 py-2 text-sm ${i % 2 === 0 ? "bg-card" : "bg-background"}`}
-                    >
-                      <span className="font-medium">{item.dag}</span>
-                      <span className="text-muted-foreground">{item.uren}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Google Maps embed */}
-              <div className="rounded-lg border border-border overflow-hidden">
-                <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1246.8!2d4.4720786!3d51.025208!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c3e5c5cf682049%3A0xdbe52e405e18bd8e!2sKroonstraat%2066%2C%202800%20Mechelen!5e0!3m2!1snl!2sbe!4v1700000000000!5m2!1snl!2sbe"
-                  width="100%"
-                  height="200"
-                  style={{ border: 0 }}
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  title="Locatie De Keeting - Kroonstraat 64-66, 2800 Mechelen"
-                />
-              </div>
-            </div>
+    <>
+      <section className="wrap block split top-align">
+        <div>
+          <h1>Contact</h1>
+          <p className="lead">Kom langs, bel of mail. Je mag ook gewoon binnenstappen.</p>
+          <dl className="rows plain">
+            <div><dt>Adres</dt><dd>Kroonstraat 64-66, 2800 Mechelen<br /><a href="https://www.google.com/maps/search/?api=1&query=Kroonstraat+66+2800+Mechelen">Toon op de kaart</a></dd></div>
+            <div><dt>Telefoon</dt><dd><a href="tel:+3215270925">015 27 09 25</a></dd></div>
+            <div><dt>E-mail</dt><dd><a href="mailto:info@dekeeting.be">info@dekeeting.be</a></dd></div>
+            <div><dt>Kantooruren</dt><dd>9.00 tot 12.00 uur en 13.00 tot 16.30 uur</dd></div>
+            <div><dt>Bezoekers</dt><dd>Maandag, donderdag en vrijdag van 9.00 tot 13.30 uur. <Link to="/">Bekijk de hele week</Link></dd></div>
+          </dl>
+        </div>
+        <form className="form" onSubmit={submit}>
+          <h2>Stel je vraag</h2>
+          <div className="field"><label htmlFor="name">Naam</label><input id="name" name="name" autoComplete="name" required /></div>
+          <div className="field"><label htmlFor="message">Bericht</label><textarea id="message" name="message" rows={6} required /></div>
+          <button className="btn" type="submit">Open het bericht in je mail</button>
+          <p className="small" role="status">{sent ? 'Opent er geen mailprogramma? Mail dan naar info@dekeeting.be of bel 015 27 09 25.' : 'Je verstuurt het bericht daarna zelf vanuit je mailprogramma.'}</p>
+        </form>
+      </section>
+      <section className="mist">
+        <div className="wrap block">
+          <h2>Vragen die we vaak krijgen</h2>
+          <div className="faq">
+            {FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
           </div>
         </div>
       </section>
-
-      {/* FAQ */}
-      <section className="bg-card section-padding">
-        <div className="container-narrow max-w-3xl">
-          <h2 className="text-3xl font-display font-bold text-center mb-10">Veelgestelde Vragen</h2>
-          <Accordion type="single" collapsible className="space-y-2">
-            {faqs.map((faq, i) => (
-              <AccordionItem key={i} value={`faq-${i}`} className="bg-background border border-border rounded-lg px-6">
-                <AccordionTrigger className="text-left font-medium">{faq.q}</AccordionTrigger>
-                <AccordionContent className="text-muted-foreground">{faq.a}</AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </div>
-      </section>
-    </Layout>
+    </>
   );
-};
-
-export default Contact;
+}

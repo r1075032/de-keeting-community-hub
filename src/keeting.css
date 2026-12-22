@@ -1,0 +1,171 @@
+/* De Keeting. Het rood en de tekstballon komen uit het logo van de vereniging.
+   Atkinson Hyperlegible is ontworpen om zo leesbaar mogelijk te zijn.
+   Dit bestand wordt ook door het WordPress-thema gebruikt. */
+
+@font-face { font-family: Atkinson; font-weight: 400; font-display: swap; src: url("./fonts/atkinson-400.woff2") format("woff2"); }
+@font-face { font-family: Atkinson; font-weight: 700; font-display: swap; src: url("./fonts/atkinson-700.woff2") format("woff2"); }
+
+:root {
+  --red: #d63c1c;
+  --red-dark: #a82a10;
+  --ink: #20272d;
+  --grey: #505c66;
+  --mist: #eef1f4;
+  --line: #c9d0d6;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: var(--ink); font: 400 1.1875rem/1.6 Atkinson, Verdana, sans-serif; }
+main { display: block; }
+main:focus { outline: none; }
+img, svg { display: block; max-width: 100%; }
+h1, h2, h3, p, ul, ol, dl, dd, blockquote, fieldset { margin: 0; padding: 0; border: 0; }
+ul, ol { list-style: none; }
+h1, h2 { font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 1.6rem + 3.8vw, 4.6rem); }
+h2 { font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.6rem); }
+p, dd { max-width: 62ch; }
+p + p, h2 + p { margin-top: 16px; }
+a { color: var(--red-dark); text-underline-offset: 4px; text-decoration-thickness: 2px; }
+a:hover { color: var(--ink); }
+button, input, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 3px #fff; border-radius: 4px; }
+.lead { margin-top: 20px; font-size: 1.3rem; line-height: 1.5; }
+.small { font-size: 1.02rem; }
+.skip { position: absolute; left: 12px; top: -80px; z-index: 20; padding: 12px 18px; background: var(--ink); color: #fff; }
+.skip:focus { top: 12px; color: #fff; }
+
+.wrap { width: min(100% - 40px, 1200px); margin-inline: auto; }
+.block { padding-block: clamp(52px, 7vw, 96px); }
+.mist { background: var(--mist); }
+.red { background: var(--red); color: #fff; }
+.split { display: grid; gap: 40px; }
+.split > * { min-width: 0; }
+.split img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 28px; }
+
+.btn { display: inline-block; padding: 14px 26px; border: 3px solid var(--red); border-radius: 999px; background: var(--red); color: #fff; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; cursor: pointer; }
+.btn:hover { background: var(--red-dark); border-color: var(--red-dark); color: #fff; }
+.btn-line { background: none; color: var(--red-dark); }
+.btn-white { background: #fff; border-color: #fff; color: var(--red-dark); }
+.btn-white:hover { background: var(--ink); border-color: var(--ink); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; max-width: none; }
+* + .actions { margin-top: 32px; }
+
+/* Bovenbalk */
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding-block: 14px; }
+.top a:has(.logo) { color: var(--red); }
+.logo { width: 128px; height: auto; font-family: Atkinson, Verdana, sans-serif; }
+.menu-button { padding: 10px 20px; border: 3px solid var(--ink); border-radius: 999px; background: none; font-weight: 700; cursor: pointer; }
+.menu { display: none; width: 100%; padding-top: 14px; }
+.menu.open { display: block; }
+.menu a:not(.btn) { display: block; padding: 12px 0; color: var(--ink); font-weight: 700; text-decoration: none; }
+.menu a:not(.btn):hover, .menu a.active:not(.btn), .menu a[aria-current="page"]:not(.btn) { color: var(--red-dark); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; }
+.menu .btn { margin-top: 10px; }
+
+/* De tekstballon: hier praat De Keeting */
+.bubble { position: relative; margin-bottom: 44px; padding: clamp(36px, 6vw, 76px) clamp(28px, 5.500vw, 72px); border-radius: clamp(48px, 9vw, 120px); background: var(--red); color: #fff; }
+.bubble::after { content: ""; position: absolute; right: 18%; top: calc(100% - 2px); width: 74px; height: 58px; background: var(--red); clip-path: path("M74 0C72 34 44 54 0 58 22 42 28 22 26 0z"); }
+
+.hero { display: grid; gap: 32px; padding-block: 20px clamp(52px, 7vw, 96px); }
+.hero > * { min-width: 0; }
+.status { display: grid; margin: 26px 0 !important; font-size: 1.3rem; line-height: 1.4; }
+.status strong { font-size: clamp(1.4rem, 1.2rem + 1vw, 1.9rem); line-height: 1.25; }
+.week ul { margin: 18px 0; }
+.week li { display: grid; grid-template-columns: 1fr auto; gap: 0 16px; padding: 13px 0; border-top: 2px solid var(--line); line-height: 1.45; }
+.week li > :nth-child(2) { text-align: right; }
+.week li b { text-align: right; }
+.week .today { margin-inline: -16px; padding-inline: 16px; border-color: transparent; border-radius: 16px; background: var(--mist); }
+.week .today + li { border-color: transparent; }
+
+.offers { display: grid; gap: 28px 48px; margin-top: 36px; }
+.offers strong { display: block; font-size: 1.45rem; line-height: 1.3; }
+
+.gift { display: grid; gap: 14px; justify-items: start; }
+.gift h2 + p { margin: 0; }
+.gift .btn { margin-top: 14px; }
+
+/* Rijen met een naam, soms een prijs, en uitleg */
+.rows { margin: 32px 0; }
+.rows > div { display: grid; gap: 2px 32px; padding: 20px 0; border-top: 2px solid var(--line); }
+.rows dt { font-size: 1.35rem; font-weight: 700; line-height: 1.35; }
+.rows .price { font-weight: 700; color: var(--red-dark); }
+.rows.plain dt { font-size: inherit; }
+.rows.plain > div { padding: 14px 0; }
+
+.three { display: grid; gap: 44px; }
+.three h2 { font-size: 1.65rem; line-height: 1.2; }
+
+.agenda { margin-top: 44px; }
+.agenda li { display: grid; grid-template-columns: clamp(68px, 20vw, 92px) minmax(0, 1fr); gap: clamp(16px, 4vw, 24px); padding: 26px 0; overflow-wrap: anywhere; hyphens: auto; border-top: 2px solid var(--line); }
+.agenda h2 { font-size: 1.6rem; }
+.agenda p { margin-top: 4px; }
+.date { align-self: start; display: grid; justify-items: center; margin: 0 !important; padding: 10px 0 12px; border-radius: 28px 28px 28px 4px; background: var(--red); color: #fff; line-height: 1.1; }
+.date b { font-size: 2.1rem; }
+
+.ticks { display: grid; gap: 10px; margin-top: 22px; }
+.ticks li { padding-left: 26px; position: relative; }
+.ticks li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 12px; height: 12px; border-radius: 6px 6px 6px 1px; background: var(--red); }
+
+.notice { max-width: 72ch; margin-top: 28px; padding: 20px 24px; border: 3px solid var(--ink); border-radius: 20px; }
+.stories { display: grid; gap: 52px 40px; margin-top: 44px; }
+.stories blockquote { position: relative; margin-bottom: 40px; padding: 30px 32px; border-radius: 40px; background: var(--mist); font-size: 1.55rem; font-weight: 700; line-height: 1.25; }
+.stories blockquote::after { content: ""; position: absolute; left: 40px; top: calc(100% - 1px); width: 40px; height: 28px; background: var(--mist); clip-path: polygon(0 0, 100% 0, 10% 100%); }
+.stories p + p { margin-top: 4px; }
+
+/* Formulieren */
+.field { display: grid; gap: 6px; margin-top: 22px; }
+.field label, legend { font-weight: 700; }
+.field input, .field textarea { width: 100%; min-width: 0; padding: 13px 16px; border: 2px solid var(--grey); border-radius: 14px; background: #fff; }
+.field textarea { resize: vertical; }
+.field small { font-size: 1.02rem; color: var(--grey); }
+.form { padding: clamp(28px, 4vw, 48px); border-radius: 40px; background: var(--mist); }
+.form .btn { margin: 24px 0 14px; }
+.amounts { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 10px; }
+.amounts legend { margin-bottom: 10px; }
+.amounts input { position: absolute; opacity: 0; }
+.amounts span { display: block; padding: 14px 24px; border: 3px solid var(--grey); border-radius: 999px; font-weight: 700; cursor: pointer; }
+.amounts span:hover { border-color: var(--ink); }
+.amounts input:checked + span { border-color: var(--red); background: var(--red); color: #fff; }
+.amounts input:focus-visible + span { outline: 4px solid var(--ink); outline-offset: 3px; }
+.qr { display: grid; justify-items: center; align-content: center; min-height: 380px; text-align: center; }
+.qr .code { padding: 18px; margin-bottom: 22px; border-radius: 20px; background: #fff; }
+.qr p + p { margin-top: 4px; }
+.iban { font-size: 1.3rem; font-weight: 700; white-space: nowrap; }
+
+.faq { margin-top: 28px; }
+.faq details { border-top: 2px solid var(--line); }
+.faq summary { padding: 18px 0; font-size: 1.25rem; font-weight: 700; cursor: pointer; }
+.faq summary:hover { color: var(--red-dark); }
+.faq p { padding-bottom: 22px; }
+
+.foot { background: var(--ink); color: #fff; }
+.foot .wrap { display: grid; gap: 32px; padding-block: 52px; }
+.foot h2 { font-size: 1.6rem; }
+.foot h2 + p { margin-top: 8px; }
+.foot address { font-style: normal; }
+.foot a { color: #fff; }
+.foot :focus-visible { outline-color: #fff; box-shadow: none; }
+.foot img { width: 150px; height: auto; padding: 10px; border-radius: 12px; background: #fff; }
+.foot .small { max-width: 78ch; color: #cfd6dc; }
+
+@media (min-width: 640px) {
+  .offers { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 900px) {
+  .menu-button { display: none; }
+  .menu { display: block; width: auto; padding: 0; }
+  .menu ul { display: flex; align-items: center; gap: 26px; }
+  .menu .btn { margin: 0; padding: 10px 22px; }
+  .logo { width: 156px; }
+  .split { grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+  .top-align { align-items: start; }
+  .hero { grid-template-columns: 1.25fr 1fr; gap: 64px; align-items: center; }
+  .offers, .three, .stories { grid-template-columns: repeat(3, 1fr); }
+  .rows:not(.plain) > div { grid-template-columns: 1fr 0.7fr 2fr; }
+  .rows.two > div { grid-template-columns: 1fr 2fr; }
+  .rows.plain > div { grid-template-columns: 9rem 1fr; }
+  .gift { grid-template-columns: 1fr auto; align-items: center; }
+  .gift .btn { grid-column: 2; grid-row: 1 / 3; margin: 0; }
+  .foot .wrap { grid-template-columns: 1.4fr 1fr auto; }
+  .foot .small { grid-column: 1 / -1; }
+}

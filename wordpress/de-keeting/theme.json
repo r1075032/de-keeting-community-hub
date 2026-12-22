@@ -1,0 +1,39 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": true,
+    "layout": { "contentSize": "1200px", "wideSize": "1200px" },
+    "color": {
+      "defaultPalette": false,
+      "defaultGradients": false,
+      "defaultDuotone": false,
+      "palette": [
+        { "slug": "rood", "name": "Rood", "color": "#d63c1c" },
+        { "slug": "donkerrood", "name": "Donkerrood", "color": "#a82a10" },
+        { "slug": "inkt", "name": "Inkt", "color": "#20272d" },
+        { "slug": "mist", "name": "Mist", "color": "#eef1f4" },
+        { "slug": "wit", "name": "Wit", "color": "#ffffff" }
+      ]
+    },
+    "spacing": { "blockGap": null },
+    "typography": {
+      "defaultFontSizes": false,
+      "fontFamilies": [
+        {
+          "slug": "atkinson",
+          "name": "Atkinson Hyperlegible",
+          "fontFamily": "Atkinson, Verdana, sans-serif",
+          "fontFace": [
+            { "fontFamily": "Atkinson", "fontWeight": "400", "src": ["file:./assets/fonts/atkinson-400.woff2"] },
+            { "fontFamily": "Atkinson", "fontWeight": "700", "src": ["file:./assets/fonts/atkinson-700.woff2"] }
+          ]
+        }
+      ]
+    }
+  },
+  "templateParts": [
+    { "name": "header", "title": "Bovenbalk", "area": "header" },
+    { "name": "footer", "title": "Onderaan", "area": "footer" }
+  ]
+}
