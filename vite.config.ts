@@ -17,7 +17,10 @@ export default defineConfig(({ mode }) => {
         name: 'spa-fallback',
         apply: 'build',
         closeBundle() {
-          if (!single) copyFileSync('dist/index.html', 'dist/404.html');
+          if (single) return;
+          // Elke vaste pagina bestaat ook als bestand: dan geeft een rechtstreekse link geen foutcode.
+          for (const page of ['404', 'hulp-diensten', 'activiteiten', 'vrijwilligers', 'verhalen', 'doneren', 'contact'])
+            copyFileSync('dist/index.html', `dist/${page}.html`);
         },
       },
     ],
