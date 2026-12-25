@@ -6,7 +6,7 @@ Dit is niet de officiële site. Die staat op [www.dekeeting.be](https://www.deke
 
 ![Startscherm van De Keeting](docs/desktop.webp)
 
-- **Live:** https://r1075032.github.io/de-keeting-community-hub/
+- **Live:** https://lukasgys.github.io/de-keeting-community-hub/
 - **Eerste ontwerp in Figma:** [origineel bestand](https://www.figma.com/design/g587eB40r06YMqF2VR1NvG)
 - **Wireframes en nieuwe iteratie:** [Figma-pagina](https://www.figma.com/design/humpluMSmWidmJHkqiQh7j?node-id=5-217)
 - **Presentatie:** [Figma Slides](https://www.figma.com/slides/pGMprpRCAy1x8rZMBgTjD9)
@@ -51,4 +51,4 @@ Het contactformulier gebruikt `wp_mail`. Verstuur na de installatie een testberi
 - De kleur komt nu uit het logo.
 - De openingsuren staan bovenaan.
 
-De vorige versie staat onder de tag [`v1-origineel`](https://github.com/r1075032/de-keeting-community-hub/tree/v1-origineel).
+De vorige versie staat onder de tag [`v1-origineel`](https://github.com/lukasgys/de-keeting-community-hub/tree/v1-origineel).
